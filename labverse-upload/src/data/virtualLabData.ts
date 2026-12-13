@@ -748,6 +748,22 @@ export const CHEMICAL_INVENTORY: ChemicalItem[] = [
     },
   },
   {
+    id: 'cuoh2',
+    formula: 'Cu(OH)₂',
+    name: { vi: 'Đồng(II) Hidroxit', en: 'Copper(II) Hydroxide' },
+    category: 'base',
+    state: 'solid',
+    color: '#38bdf8',
+    molarMass: 97.56,
+    phValue: 7.0,
+    density: 3.37,
+    solubility: 'Không tan trong nước (kết tủa xanh lam nhạt)',
+    description: {
+      vi: 'Chất rắn kết tủa màu xanh lam nhạt, không tan trong nước. Dùng trực tiếp để nhận biết ancol đa chức (glixerol, glucozơ) và tạo phức với dung dịch NH₃.',
+      en: 'Pale blue insoluble solid. Reacts directly with polyols (glycerol, glucose) to form deep blue chelates or dissolves in excess NH₃.',
+    },
+  },
+  {
     id: 'aniline',
     formula: 'C₆H₅NH₂ (Anilin)',
     name: { vi: 'Anilin (Phenylamin)', en: 'Aniline (Phenylamine)' },

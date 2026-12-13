@@ -152,6 +152,8 @@ export function computeVesselPhysics(state: VesselState): LabReactionResult {
   const br2Water = chemMap['br2_water'] || chemMap['br2'] || 0;
   const glycerol = chemMap['glycerol'] || 0;
   const aniline = chemMap['aniline'] || 0;
+  const cuoh2 = chemMap['cuoh2'] || 0;
+  const hasCuOH2 = (cuso4 > 0 && naoh > 0) || cuoh2 > 0;
 
   // Temperature calculations
   let baseTemp = state.temperature;
@@ -342,7 +344,7 @@ export function computeVesselPhysics(state: VesselState): LabReactionResult {
   }
 
   // 10b. THPT 5: GLUCOSE + Cu(OH)2 (Heated vs Cold - Hóa 12)
-  else if (glucose > 0 && cuso4 > 0 && naoh > 0) {
+  else if (glucose > 0 && hasCuOH2) {
     if (baseTemp >= 65 || state.burnerFlameType !== 'none' || state.isHeatedByHotplate) {
       precipitateEffect = {
         isFormed: true,
@@ -366,7 +368,7 @@ export function computeVesselPhysics(state: VesselState): LabReactionResult {
   }
 
   // 10c. THPT 4: GLYCEROL + Cu(OH)2 (Hóa 11)
-  else if (glycerol > 0 && cuso4 > 0 && naoh > 0) {
+  else if (glycerol > 0 && hasCuOH2) {
     activeEquations.push({
       equation: '2C₃H₅(OH)₃ + Cu(OH)₂ ⟶ [C₃H₅(OH)₂O]₂Cu (dung dịch xanh lam thẫm) + 2H₂O',
       title: 'Hòa tan Cu(OH)₂ nhận biết Ancol đa chức có nhóm -OH kề nhau (Hóa 11)',
@@ -375,7 +377,7 @@ export function computeVesselPhysics(state: VesselState): LabReactionResult {
   }
 
   // 10d. THPT 3: COPPER - AMMONIA COMPLEX [Cu(NH3)4]2+ (Hóa 11)
-  else if (cuso4 > 0 && nh3 > 0) {
+  else if ((cuso4 > 0 || cuoh2 > 0) && nh3 > 0) {
     if (nh3 >= 20) {
       activeEquations.push({
         equation: 'Cu(OH)₂ + 4NH₃ ⟶ [Cu(NH₃)₄](OH)₂ (dung dịch phức chất màu xanh lam thẫm / sapphire)',
@@ -445,8 +447,8 @@ export function computeVesselPhysics(state: VesselState): LabReactionResult {
     });
   }
 
-  // 11. CuSO4 + 2NaOH -> Cu(OH)2
-  else if (cuso4 > 0 && naoh > 0) {
+  // 11. CuSO4 + 2NaOH -> Cu(OH)2 (or standalone Cu(OH)2 solid)
+  else if ((cuso4 > 0 && naoh > 0) || (cuoh2 > 0 && hcl === 0 && h2so4 === 0 && hno3 === 0)) {
     precipitateEffect = {
       isFormed: true,
       name: 'Đồng(II) Hidroxit',
@@ -454,11 +456,13 @@ export function computeVesselPhysics(state: VesselState): LabReactionResult {
       color: '#0284c7', // Sky royal blue
       description: 'Mảng kết tủa keo màu xanh da trời đậm đặc lơ lửng trong cốc.',
     };
-    activeEquations.push({
-      equation: 'CuSO₄ + 2NaOH ⟶ Cu(OH)₂↓ (xanh lam) + Na₂SO₄',
-      title: 'Phản ứng tạo kết tủa Cu(OH)₂',
-      type: 'Trao đổi ion',
-    });
+    if (cuso4 > 0 && naoh > 0) {
+      activeEquations.push({
+        equation: 'CuSO₄ + 2NaOH ⟶ Cu(OH)₂↓ (xanh lam) + Na₂SO₄',
+        title: 'Phản ứng tạo kết tủa Cu(OH)₂',
+        type: 'Trao đổi ion',
+      });
+    }
   }
 
   // 12. FeCl3 + 3NaOH -> Fe(OH)3
@@ -851,19 +855,19 @@ export function computeVesselPhysics(state: VesselState): LabReactionResult {
     apparentLiquidColor = 'rgba(14, 165, 233, 0.85)'; // Blue Cu(NO3)2
   }
   // 10a. THPT 5: Glucose + Cu(OH)2 when heated -> Brick Red
-  else if (glucose > 0 && cuso4 > 0 && naoh > 0 && (baseTemp >= 65 || state.burnerFlameType !== 'none' || state.isHeatedByHotplate)) {
+  else if (glucose > 0 && hasCuOH2 && (baseTemp >= 65 || state.burnerFlameType !== 'none' || state.isHeatedByHotplate)) {
     apparentLiquidColor = 'rgba(185, 28, 28, 0.90)'; // Brick red
   }
   // 10b. THPT 4 & THPT 5 cold: Glycerol / Glucose + Cu(OH)2 -> Royal Blue Chelate
-  else if ((glucose > 0 || glycerol > 0) && cuso4 > 0 && naoh > 0) {
+  else if ((glucose > 0 || glycerol > 0) && hasCuOH2) {
     apparentLiquidColor = 'rgba(29, 78, 216, 0.95)'; // Deep royal blue chelate
   }
   // 10c. THPT 3: Copper-Ammonia complex -> Deep sapphire blue
-  else if (cuso4 > 0 && nh3 >= 20) {
+  else if ((cuso4 > 0 || cuoh2 > 0) && nh3 >= 20) {
     apparentLiquidColor = 'rgba(30, 58, 138, 0.96)'; // Deep royal sapphire blue
   }
   // 10d. Copper in HNO3 or CuSO4
-  else if ((cu > 0 && hno3 > 0) || cuso4 > 0) {
+  else if ((cu > 0 && hno3 > 0) || cuso4 > 0 || (cuoh2 > 0 && (hcl > 0 || h2so4 > 0 || hno3 > 0))) {
     apparentLiquidColor = 'rgba(2, 132, 199, 0.88)'; // Vivid Cyan Blue
   }
   // 11. Iron(III) Chloride amber

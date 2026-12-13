@@ -94,40 +94,12 @@ export const HomePage: React.FC = () => {
             />
           </div>
 
-          {/* Badge */}
-          <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-700 text-xs font-bold shadow-sm mb-6 animate-fade-in-down">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-600" />
-            <span>
-              {isEn ? 'Next-Gen STEM KHTN Simulation — GDPT 2018' : 'Nền Tảng Giáo Dục STEM KHTN — Chuẩn GDPT 2018'}
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          </div>
-
           {/* Main Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-[70px] font-black tracking-tight text-slate-900 max-w-5xl mx-auto leading-[1.1] mb-6 animate-fade-in-up">
-            {isEn ? (
-              <>
-                Virtual Chemistry Lab <br className="hidden sm:block" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600">
-                  LabVerse
-                </span>
-              </>
-            ) : (
-              <>
-                LabVerse –{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600">
-                  Phòng thí nghiệm Hóa học ảo
-                </span>
-              </>
-            )}
+          <h1 className="text-4xl sm:text-6xl lg:text-[70px] font-black tracking-tight text-slate-900 max-w-5xl mx-auto leading-[1.1] mb-8 animate-fade-in-up">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600">
+              LabVerse
+            </span>
           </h1>
-
-          {/* Subtitle */}
-          <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8 font-normal animate-fade-in-up delay-200">
-            {isEn
-              ? 'Hands-on experimentation with precision analytical instruments and 47+ certified laboratory reagents. 100% safe, accompanied 24/7 by Socratic AI for exam mastery.'
-              : 'Tự tay thực hành thí nghiệm với đầy đủ thiết bị đo lường chuyên nghiệp cùng 47+ hóa chất chuẩn GDPT 2018. 100% an toàn, trực quan sinh động và được Gia sư AI 24/7 hướng dẫn.'}
-          </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14 animate-fade-in-up delay-300">
@@ -221,12 +193,12 @@ export const HomePage: React.FC = () => {
                 {isEn ? (
                   <>
                     Full Interactive Workbench & <br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">47+ Certified Reagents</span>
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">Certified Reagents</span>
                   </>
                 ) : (
                   <>
                     Phòng Lab Ảo Đầy Đủ <br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">Thiết Bị & 47+ Hóa Chất</span>
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">Thiết Bị & Tủ Hóa Chất</span>
                   </>
                 )}
               </h2>
@@ -239,14 +211,14 @@ export const HomePage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 {(isEn ? [
-                  '47+ Inorganic & Organic Reagents (Grade 10-12)',
+                  'Inorganic & Organic Reagents (Grade 10-12)',
                   'Bunsen Burner & Magnetic Heating Stirrer',
                   'Digital pH Pen & Temperature Sensor Telemetry',
                   'Automatic Reaction & Equation Detection',
                   'Silver Mirror & Protein Biuret Color Simulation',
                   '24/7 Socratic AI Tutor Guidance On Demand',
                 ] : [
-                  '47+ Hóa chất Vô cơ & Hữu cơ chuẩn GDPT 2018',
+                  'Tủ hóa chất Vô cơ & Hữu cơ chuẩn GDPT 2018',
                   'Đèn Bunsen & Bếp gia nhiệt khuấy từ tự động',
                   'Bút đo pH điện tử & Cảm biến nhiệt độ nhúng',
                   'Tự động nhận diện PTHH & Hiện tượng thực tế',
@@ -320,8 +292,8 @@ export const HomePage: React.FC = () => {
       <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <AnimatedStat 
-            value="47+" 
-            label={isEn ? 'Certified Reagents' : 'Hóa chất chuẩn GDPT 2018'} 
+            value={isEn ? 'Full' : 'Đầy đủ'} 
+            label={isEn ? 'Certified Reagents' : 'Tủ hóa chất GDPT 2018'} 
             icon={FlaskConical} 
             color="bg-cyan-50 text-cyan-600 border border-cyan-200" 
           />

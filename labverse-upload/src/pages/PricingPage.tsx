@@ -52,7 +52,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
       school: true 
     },
     { 
-      name: isEn ? 'Virtual Laboratory Sandbox (47+ Reagents)' : 'Phòng lab ảo tự do Sandbox (47+ hóa chất chuẩn GDPT & dụng cụ)', 
+      name: isEn ? 'Virtual Laboratory Sandbox (Full Reagents)' : 'Phòng lab ảo tự do Sandbox (tủ hóa chất chuẩn GDPT & dụng cụ)', 
       free: true, 
       pro: true,
       school: true 

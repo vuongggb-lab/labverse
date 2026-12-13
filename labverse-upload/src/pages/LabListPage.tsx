@@ -88,7 +88,7 @@ export const LabListPage: React.FC<LabListPageProps> = ({
         <div className="space-y-2 relative z-10">
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-cyan-100 border border-cyan-200 text-cyan-800 text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>{isEn ? 'Universal Sandbox: 47+ Reagents & Physical Instruments' : 'Mở Rộng: Phòng Thí Nghiệm Tự Do Toàn Năng (47+ Hóa Chất Chuẩn GDPT 2018)'}</span>
+            <span>{isEn ? 'Universal Sandbox: Full Reagents & Physical Instruments' : 'Mở Rộng: Phòng Thí Nghiệm Tự Do Toàn Năng (Tủ Hóa Chất Chuẩn GDPT 2018)'}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-slate-900">
             {isEn ? 'Interact Freely With All Apparatus & Chemicals' : 'Tự Do Thao Tác Với Mọi Dụng Cụ & Phối Trộn Hóa Chất'}
